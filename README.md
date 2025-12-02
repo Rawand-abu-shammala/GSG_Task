@@ -1,73 +1,123 @@
-# React + TypeScript + Vite
+# Rick & Morty Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript application that allows users to explore characters from the **Rick and Morty API**.  
+The project demonstrates API integration, state management using **Zustand**, server-state handling with **TanStack React Query**, and dynamic routing.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## React Compiler
+- Browse all Rick & Morty characters with pagination
+- Search characters by name
+- View detailed character information
+- Display all episodes for each character
+- Client-side routing using React Router
+- Global search state powered by Zustand
+- Data caching & automatic refetching using TanStack Query
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🧰 Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Technology | Purpose |
+|-----------|---------|
+| **React.js** | UI framework |
+| **TypeScript** | Type safety |
+| **TanStack React Query** | Server-state caching & data fetching |
+| **Zustand** | Global state management |
+| **Axios / fetch** | API requests |
+| **Rick & Morty API** | Public API for characters & episodes |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 📁 Project Structure
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+src/
+├── api/
+│ └── rmApi.ts # API functions for characters & episodes
+├── components/
+│ └── ... # UI components
+├── hooks/
+│ ├── useCharacters.ts # Fetch characters list
+│ └── useCharacter.ts # Fetch single character + episodes
+├── pages/
+│ ├── CharactersPage.tsx
+│ └── CharacterPage.tsx
+├── store/
+│ └── useSearchStore.ts # Zustand store for search input
+├── types/
+│ └── index.ts # TypeScript interfaces
+└── App.tsx
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🔧 Installation
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/your-username/rick-and-morty-explorer.git
+cd rick-and-morty-explorer
+
+2️⃣ Install dependencies
+npm install
+
+
+or
+
+yarn
+
+▶️ Running the project
+npm start
+
+
+App will be available at:
+
+http://localhost:3000
+
+🌐 API Reference
+
+This project uses the official Rick and Morty API:
+
+📌 https://rickandmortyapi.com/documentation/
+
+🧪 Development Notes
+
+React Query handles all data fetching and caching.
+
+Character episodes are fetched after loading the character.
+
+Zustand is only used for global search state (q).
+
+TypeScript interfaces ensure strong typing throughout the project.
+
+📤 Deployment (GitHub Pages)
+
+Install gh-pages:
+
+npm install gh-pages --save-dev
+
+
+Add this to package.json:
+
+"homepage": "https://your-username.github.io/rick-and-morty-explorer",
+"scripts": {
+  "predeploy": "npm run build",
+  "deploy": "gh-pages -d build"
+}
+
+
+Deploy:
+
+npm run deploy
+
+📸 Screenshots
+
+(Add screenshots here if available)
+
+🤝 Contributing
+
+Pull requests are welcome!
+For major changes, please open an issue first.
+
