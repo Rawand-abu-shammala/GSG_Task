@@ -57,8 +57,8 @@ src/
 ### 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/your-username/rick-and-morty-explorer.git
-cd rick-and-morty-explorer
+git clone https://github.com/Rawand-abu-shammala/GSG_Task.git
+cd my-react-app
 
 2️⃣ Install dependencies
 npm install
@@ -69,12 +69,12 @@ or
 yarn
 
 ▶️ Running the project
-npm start
+npm run dev
 
 
 App will be available at:
 
-http://localhost:3000
+http://localhost:5173/
 
 🌐 API Reference
 
@@ -97,24 +97,6 @@ TypeScript interfaces ensure strong typing throughout the project.
 Install gh-pages:
 
 npm install gh-pages --save-dev
-
-
-Add this to package.json:
-
-"homepage": "https://your-username.github.io/rick-and-morty-explorer",
-"scripts": {
-  "predeploy": "npm run build",
-  "deploy": "gh-pages -d build"
-}
-
-
-Deploy:
-
-npm run deploy
-
-📸 Screenshots
-
-(Add screenshots here if available)
 
 🤝 Contributing
 
